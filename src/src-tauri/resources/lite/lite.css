@@ -1,0 +1,76 @@
+/* WhatsApp Lite — capa visual. Solo CSS: no toca la conexión ni los datos de WhatsApp.
+   Todo cuelga de html.wl-lite, así que quitar esa clase restaura la interfaz original. */
+
+/* ---- Elementos ocultos (marcados por lite.js con data-wl-hide, o por selector estable) ---- */
+html.wl-lite [data-wl-hide],
+html.wl-lite [data-wl-wrap],
+html.wl-lite [data-testid="newsletter-recommended-unit"],   /* canales recomendados fuera del buscador */
+html.wl-lite [data-testid="new-chat-drawer-new-community-cell"], /* "Nueva comunidad" */
+html.wl-lite [data-testid="intro_panel_v2_title_card"],                    /* tarjeta promocional de la pantalla de inicio */
+html.wl-lite [data-testid="chat-butterbar"] {               /* avisos y promociones */
+  display: none !important;
+}
+
+/* ---- Paleta: negro / gris oscuro con detalles verdes ---- */
+html.wl-lite body.dark {
+  --app-background: #0a0b0b;
+  --app-background-deeper: #070808;
+  --navbar-background: #0e100f;
+  --panel-background: #101211;
+  --panel-background-deep: #0b0d0c;
+  --panel-header-background: #121514;
+  --panel-input-background: #1a1d1c;
+  --chip-button-background: #1c201f;
+  --incoming-background: #1a1d1c;
+  --outgoing-background: #0e5a3c;
+  --input-border-active: #2bd98f;
+  --carousel-button-background-color-active: #0e100f;
+  --drawer-background: #101211;
+  --compose-panel-background: #121514;
+}
+html.wl-lite body.dark ::selection { background: #1c8f63; }
+
+/* ---- Barra lateral compacta ---- */
+html.wl-lite header:has(> div > button[data-navbar-item]) {
+  background: var(--navbar-background);
+}
+html.wl-lite button[data-navbar-item] {
+  border-radius: 10px;
+}
+html.wl-lite button[data-navbar-item][data-navbar-item-selected="true"] {
+  background: rgba(43, 217, 143, 0.14) !important;
+  color: #2bd98f;
+}
+html.wl-lite button[data-navbar-item][data-navbar-item-selected="true"] svg { color: #2bd98f; }
+
+/* ---- Detalles verdes ---- */
+html.wl-lite body.dark [data-testid="icon-unread-count"],
+html.wl-lite body.dark [data-testid="unread-count"] {
+  background-color: #2bd98f !important;
+  color: #04261a !important;
+}
+/* el número hereda a veces un color claro propio: se fuerza oscuro para que se lea sobre el verde */
+html.wl-lite body.dark [data-testid="icon-unread-count"] *,
+html.wl-lite body.dark [data-testid="unread-count"] * {
+  color: #04261a !important;
+}
+html.wl-lite body.dark div[data-testid="filter-button"][aria-pressed="true"],
+html.wl-lite body.dark div[data-testid="filter-button"][aria-selected="true"] {
+  background-color: rgba(43, 217, 143, 0.18) !important;
+  color: #2bd98f !important;
+}
+
+/* ---- Barras de desplazamiento finas ---- */
+html.wl-lite ::-webkit-scrollbar { width: 6px; height: 6px; }
+html.wl-lite ::-webkit-scrollbar-thumb { background: #2a2f2d; border-radius: 3px; }
+html.wl-lite ::-webkit-scrollbar-thumb:hover { background: #2bd98f; }
+
+/* Los controles de whatRust en la cabecera (engranaje) se montan y desmontan solos y parpadean.
+   Con Configuración en la barra lateral quedan invisibles pero con su tamaño, para no
+   alterar la maquetación que mide whatRust. */
+html.wl-lite #__whatrust_controls {
+  position: absolute !important;   /* fuera del flujo: no deja hueco junto al botón "+" */
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+}

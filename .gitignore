@@ -1,0 +1,11 @@
+# Compilación y artefactos
+src/src-tauri/target/
+dist/
+*.log
+
+# Herramientas de desarrollo locales (usan el puerto de depuración de WebView2)
+tools/
+
+# Node
+node_modules/
+propuestas-icono/
